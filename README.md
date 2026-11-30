@@ -1,103 +1,86 @@
 # OHAT Review Workspace
 
-**A collaborative risk-of-bias appraisal platform for systematic reviews · v1.0.6**
+**Modified OHAT risk-of-bias assessment platform · Version 1.0.7**
 
-[![Open browser demo](https://img.shields.io/badge/Open-browser%20demo-137a79?style=for-the-badge)](https://biomatics-4.github.io/Risk-of-bias/) [![Deploy with GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-17394a?style=for-the-badge)](https://github.com/BIOMATICS-4/Risk-of-bias/settings/pages)
+[**Open OHAT Review Workspace**](https://biomatics-4.github.io/Risk-of-bias/)
 
-**[Open the application in your browser](https://biomatics-4.github.io/Risk-of-bias/)** · [How to deploy](DEPLOYMENT.md) · [Single-file shared backend installer](INSTALL.gs)
+The browser landing page is online. The shared assessment service is not yet active. For the formal review, the team will receive one private registration link. Reviewers will not need a GitHub account, a ZIP file or any installation.
 
-The browser link becomes available after GitHub Pages is enabled. It opens a public demonstration with fictional study records. No installation, ZIP file or GitHub account is needed by visitors. The private collaborative research workspace is separately deployed with Google Apps Script and Google Sheets; see [Shared research workspace](#shared-research-workspace).
+## About the systematic review
 
-## About this project
+**The role of angiogenic activators and integrin mediated signaling pathways in regulating ligament integrity, healing and susceptibility to injury, a systematic review**
 
-**Systematic review:** The role of angiogenic activators and integrin mediated signaling pathways in regulating ligament integrity, healing and susceptibility to injury, a systematic review
+This application adapts the Office of Health Assessment and Translation (OHAT) risk-of-bias tool for the independent appraisal of studies relevant to ligament integrity, healing and injury susceptibility. It complements the existing data extraction process and focuses on the reliability of study design, conduct, measurement and reporting.
 
-OHAT Review Workspace is an adapted interface for the Office of Health Assessment and Translation (OHAT) risk-of-bias tool. It supports independent appraisal, transparent evidence-based judgements, reconciliation and reproducible records. It complements the existing study extraction spreadsheet rather than duplicating data extraction, study findings or results.
+## How to use the workspace
 
-## How to use the application
+Once the shared team link is available:
 
-1. Open the browser link (use a test name and fictional records in the demonstration), or the private shared link supplied by the owner.
-2. Enter your name and generate your personal return access code.
-3. Select **Risk-of-bias assessment** and choose **Start assessment** beside an included study.
-4. Complete the 11 questions using the clearly labelled rating boxes. Select N/A where a question does not apply and record your reasoning. No outcome or experimental-design form is required before starting.
-5. Save a draft or submit and lock the appraisal.
-6. Use **Add application comment** to suggest improvements or report problems.
+1. Open the link, enter your name and generate your personal access code. Retain the code securely to return to your own profile.
+2. Open **Risk-of-bias assessment** and select an included study.
+3. Complete the 11-question checklist directly. No preliminary design or outcome form is required.
+4. Select a rating and record the evidence, page reference or reason supporting each judgement.
+5. Save a draft or submit and lock the completed independent assessment.
+6. Use **Add application comment** to suggest improvements or report technical or methodological issues.
 
-## Reviewer structure
+Select **N/A** when a question genuinely does not apply. Select **NR** when it applies but the information needed to judge it is missing. Explain your reasoning in either case. If risk differs between outcomes, an additional appraisal scope is available when required.
 
-| Role | Places | Function |
+## Review team and independence
+
+| Role | Number | Contribution |
 |---|---:|---|
-| Formal appraisers | 2 | Independent assessments, formal agreement, consensus and official results |
-| Advisory reviewers | 2 | Independent test or advisory assessments, stored separately; excluded from formal statistics and consensus |
-| Administrator | 1 access profile | Study eligibility, team roles, feedback, exports and audit management |
+| Formal appraisers | 2 | Independent ratings, inter-reviewer agreement, consensus and final risk-of-bias results. |
+| Advisory reviewers | 2 | Independent advisory appraisals and methodological feedback; not included in formal agreement, consensus or final results. |
 
-The administrator assigns the two formal appraisers after registration. The remaining reviewer profiles are advisory. Formal independent ratings are revealed in the comparison workspace only after both formal appraisers have submitted. The owner can access the backing database; access controls do not blind the owner to the data. Advisory ratings are retained separately for review.
+The formal comparison view reveals the two formal appraisals only once both have submitted. Disagreements are then discussed and resolved through consensus. Advisory ratings are stored separately. The owner can access the underlying database, so application-level blinding does not blind the database owner.
 
-## OHAT assessment methodology
+## OHAT assessment domains
 
-| Domain | Question(s) |
-|---|---|
-| Selection | Q1–Q3 |
-| Confounding | Q4 |
-| Performance | Q5–Q6 |
-| Attrition / exclusion | Q7 |
-| Detection | Q8–Q9 |
-| Selective reporting | Q10 |
-| Other threats to internal validity | Q11 |
+| Domain | Question | What is being assessed? |
+|---|---|---|
+| Selection | Q1 | Was exposure or treatment allocation appropriately randomized, where applicable? |
+| Selection | Q2 | Was allocation to groups adequately concealed? |
+| Selection | Q3 | Were appropriate comparison groups selected? |
+| Confounding | Q4 | Were important confounders and modifying variables addressed in the design or analysis? |
+| Performance | Q5 | Were experimental conditions comparable across groups apart from the intended exposure or intervention? |
+| Performance | Q6 | Were researchers and human participants blinded to group allocation where applicable? |
+| Attrition/exclusion | Q7 | Could incomplete outcome data, exclusions or losses introduce bias? |
+| Detection | Q8 | Was exposure or intervention characterization reliable? |
+| Detection | Q9 | Was the outcome assessment reliable? |
+| Selective reporting | Q10 | Were measured outcomes reported without problematic selective omission? |
+| Other | Q11 | Were other threats to internal validity absent? |
 
-| Rating | Interpretation | Local encoding |
-|---|---|---:|
-| ++ | Definitely low risk | 1 |
-| + | Probably low risk | 2 |
-| NR | Probably high risk — insufficient reporting | 3 |
-| − | Probably high risk — evidence of problematic practice | 4 |
-| −− | Definitely high risk | 5 |
-| N/A | Not applicable | 0 (excluded from summaries) |
+### Rating categories and their meaning
 
-**Mode 1: Domain-based appraisal.** Individual judgements remain primary; a conservative worst applicable rating is shown for each domain. Multi-question domain encoding is supplementary, not an overall quality score.
+| Rating | Risk interpretation | When to use | Descriptive code |
+|---|---|---|---:|
+| ++ | Definitely low | Direct evidence supports a low-risk judgement. | 1 |
+| + | Probably low | Indirect evidence supports a low-risk judgement, with some uncertainty. | 2 |
+| NR | Probably high — not reported | The question applies but the necessary information is insufficient. | 3 |
+| − | Probably high | Indirect evidence suggests a risk of bias. | 4 |
+| −− | Definitely high | Direct evidence supports a high-risk judgement. | 5 |
+| N/A | Not applicable | The question is genuinely inapplicable; explain why. | 0 (excluded) |
 
-**Mode 2: Quantitative profile.** Displays counts and proportions of applicable ratings; these describe judgements, not the amount of bias. The numerical encoding is an adaptation, not a validated OHAT score. NR and − have the same OHAT risk category. No overall numerical risk score determines eligibility.
+The codes are descriptive identifiers, not calibrated measurements of bias. NR and − represent the same OHAT risk category despite their different descriptive codes.
 
-Study-level appraisal is the default for convenience. Use an optional separate appraisal scope if risk differs by outcome. Adapted criteria for laboratory studies and applicability should be agreed by the review team before formal use. Reference: [National Toxicology Program — OHAT Handbook and resources](https://ntp.niehs.nih.gov/whatwestudy/assessments/noncancer/handbook).
+### Mode 1 — Domain-based assessment
 
-## Features
+Retains each question-level rating and shows the highest recorded applicable risk within each domain as a conservative, proposed summary.
 
-- Direct appraisal of included studies; no duplicate data extraction.
-- Independent drafts, locked submissions, evidence notes and question-level N/A.
-- Four reviewer places and administrator-controlled formal roles.
-- Two-appraiser comparison, Cohen's kappa and consensus.
-- Study eligibility management, descriptive risk-of-bias profiles and exports.
-- Persistent application feedback, resolution tracking and audit history in shared mode.
-- Mobile-responsive HTML interface; full cross-device testing is still required.
+For example, if Q1 is ++, Q2 is N/A and Q3 is −, the selection domain is provisionally classified as **probably high risk**. The two applicable descriptive codes may be displayed as 1 + 4 = 5; that sum is not an overall risk-of-bias score.
 
-## Shared research workspace
+### Mode 2 — Quantitative profile
 
-The GitHub Pages demo is **not the shared research database**. It uses local browser storage and fictitious studies. Do not enter real research data or use the public demo for formal appraisal.
+Displays counts and percentages of the recorded applicable ratings. For example, if 8 questions apply and 4 are rated ++, 2 are +, 1 is NR and 1 is −−, the corresponding proportions are 50%, 25%, 12.5% and 12.5%. N/A is excluded from the denominator.
 
-For team collaboration, the owner installs the shared backend once, using [INSTALL.gs](INSTALL.gs) and the [deployment instructions](DEPLOYMENT.md#shared-online-deployment). The owner then provides one private registration link through Teams. Each participant opens it, enters their name and receives their own access code. Nobody on the review team needs to download a file or create a GitHub account.
+These profiles describe the distribution of judgements, not the amount of bias. No overall numerical score determines inclusion or exclusion. The adapted domain-summary and coding conventions should be agreed upon before formal appraisal.
 
-The private Google Sheet stores the real study register, independent assessments, consensus, comments and audit trail. The research study seed and credentials are not committed to GitHub. Shared deployment is pending; no live registration URL is published here.
+## Agreement and consensus
 
-## Deploy the browser application
+Only the two formal reviewers contribute to pre-consensus agreement and Cohen's kappa. The current implementation excludes pairs containing N/A and distinguishes NR and − in its categorical agreement calculation. Agree on these conventions before analysis. Consensus records retain the agreed rating and rationale for each question.
 
-Open [Settings → Pages](https://github.com/BIOMATICS-4/Risk-of-bias/settings/pages), select **Deploy from a branch**, choose **main** and **/docs**, then **Save**. Once GitHub publishes the site, use the browser link at the top of this README. No build system or GitHub Actions configuration is needed.
+## Application feedback
 
-## Repository layout
+Use **Add application comment** in the shared workspace to report technical problems, unclear questions or suggested improvements. Keep feedback about the application separate from independent study ratings and supporting evidence.
 
-| File | Purpose |
-|---|---|
-| [docs/index.html](docs/index.html) | Ready-to-host browser demo |
-| [INSTALL.gs](INSTALL.gs) | Single-file Google Apps Script installer (owner only) |
-| [Index.html](Index.html) | Seed-free shared frontend |
-| [ui.html](ui.html) | Editable interface template |
-| [Core.gs](Core.gs) | Appraisal, role and consensus logic |
-| [Code.gs](Code.gs) | Private Sheets storage, server API and study import |
-| [Seed.gs](Seed.gs) | Empty study seed placeholder |
-| [build.py](build.py) | Rebuild the browser and shared artifacts |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Deployment and verification guide |
-
-## Feedback and development
-
-Use the application's **Add application comment** button in the shared workspace. Feedback is stored with the author, date, category, version and resolution status. Do not post unpublished studies, actual ratings or access codes in public GitHub issues.
-
-**Development status:** v1.0.6 source and public demo prepared. GitHub Pages activation, owner-authorized shared deployment, private study import, mobile browser checks and live multi-reviewer testing remain pending.
+Reference: [National Toxicology Program — OHAT Handbook and resources](https://ntp.niehs.nih.gov/whatwestudy/assessments/noncancer/handbook).

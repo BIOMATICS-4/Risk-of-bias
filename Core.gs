@@ -1,4 +1,4 @@
-const VERSION='1.0.6';
+const VERSION='1.0.7';
 const Q=[
 [1,'Selection','Was administered exposure or dose adequately randomized?','HCT EA','5–7'],[2,'Selection','Was allocation to study groups adequately concealed?','HCT EA','7–9'],[3,'Selection','Were appropriate comparison groups selected?','Co CaCo CrSe','9–11'],[4,'Confounding','Did design or analysis account for important confounding and modifying variables?','Co CaCo CrSe CaS','11–15'],[5,'Performance','Were experimental conditions identical across study groups?','EA','15–16'],[6,'Performance','Were research personnel and human subjects blinded to study group during the study?','HCT EA','16–19'],[7,'Attrition/exclusion','Were outcome data complete without problematic attrition or exclusion?','HCT EA Co CaCo CrSe','19–22'],[8,'Detection','Can we be confident in exposure characterization?','HCT EA Co CaCo CrSe CaS','23–25'],[9,'Detection','Can we be confident in outcome assessment?','HCT EA Co CaCo CrSe CaS','25–29'],[10,'Selective reporting','Were all measured outcomes reported?','HCT EA Co CaCo CrSe CaS','30–31'],[11,'Other','Were other potential threats to internal validity absent?','HCT EA Co CaCo CrSe CaS','31–33']];
 const RATINGS=['++','+','-','--','NR','N/A'];
@@ -42,6 +42,22 @@ function dispatch(db,token,action,p={}){
  let snapshot=()=>({user:{name:u.name,id:u.id,role:u.role,track:u.track},studies:db.studies,reviewers:db.users.filter(x=>x.role==='reviewer').map(x=>({id:x.id,name:x.name||'Unclaimed reviewer',active:x.active!==false,track:x.track})),reviews:db.reviews.filter(r=>r.userId===u.id||((admin||reviewerIds.includes(u.id))&&reviewerIds.includes(r.userId)&&allSubmitted(r.studyId,r.outcomeId))).map(r=>({...r})),advisoryArchive:admin?db.reviews.filter(r=>!reviewerIds.includes(r.userId)&&db.users.some(x=>x.id===r.userId&&x.track==='advisory')):[],progress:db.reviews.filter(r=>admin||r.userId===u.id||reviewerIds.includes(r.userId)).map(({studyId,outcomeId,userId,status})=>({studyId,outcomeId,userId,status})),consensus:db.consensus.filter(c=>!c.legacy&&allSubmitted(c.studyId,c.outcomeId)),feedback:db.feedback,audit:admin?db.audit:[]});
  if(action==='state')return snapshot();
  if(action==='assignFormal'){check(admin,'Administrator required');let x=db.users.find(x=>x.id===p.id&&x.role==='reviewer'&&x.name&&x.active!==false);check(x,'Registered reviewer required');check(x.track!=='formal'&&reviewerIds.length<REVIEWER_COUNT,'Two formal appraiser places only');x.track='formal';audit(db,u,'formal appraiser assigned',x.name);}
+ else if(action==='importRegister'){
+  check(admin,'Administrator required');
+  check(Array.isArray(p.records)&&p.records.length>0&&p.records.length<=2000,'Select a valid study register (1–2000 records)');
+  const incoming=p.records.map(r=>{
+   check(r&&typeof r==='object','Invalid study record');
+   const id=clean(r.id,100),title=clean(r.title,1000),status=clean(r.status,20);
+   check(/^[A-Za-z0-9_-]{1,100}$/.test(id)&&title,'Invalid study ID or title');
+   check(['included','pending','excluded','archived'].includes(status),'Invalid status for '+id);
+   return {id,title,status,doi:clean(r.doi,300),author:clean(r.author,300),model:clean(r.model,200),designText:clean(r.designText,300),outcomeHint:clean(r.outcomeHint,300),source:clean(r.source,500),reason:clean(r.reason,1000),outcomes:[]};
+  });
+  check(new Set(incoming.map(r=>r.id)).size===incoming.length,'The imported file contains duplicate study IDs');
+  const existing=new Map(db.studies.map(r=>[r.id,r]));
+  for(const r of incoming){const old=existing.get(r.id);check(!old||old.title===r.title,'Study ID conflict: '+r.id+' — nothing imported');}
+  let added=0;for(const r of incoming){if(!existing.has(r.id)){db.studies.push(r);added++;}}
+  audit(db,u,'Study register imported',added+' added; '+(incoming.length-added)+' existing IDs preserved; original eligibility labels retained for verification');
+ }
  else if(action==='study'){check(admin,'Administrator required');let title=clean(p.title,1000);check(title,'Title required');let item={id:uid(),title,author:clean(p.author,300),doi:clean(p.doi,300),model:clean(p.model,200),designText:clean(p.designText,300),outcomeHint:'',status:'pending',reason:'Manually added',source:'Manual entry',outcomes:[]};db.studies.push(item);audit(db,u,'study added',item.id);}
  else if(action==='status'){check(admin&&s,'Administrator and study required');check(['included','excluded','pending','archived'].includes(p.status),'Invalid status');check(clean(p.reason),'Reason required');let old=s.status;s.status=p.status;s.reason=clean(p.reason);audit(db,u,'eligibility changed',s.id+': '+old+' → '+s.status+'; '+s.reason);}
  else if(action==='outcome'||action==='startAppraisal'){check(s&&(admin||u.role==='reviewer'),'Reviewer or administrator and study required');check(s.status==='included','Include study first');let primary=action==='startAppraisal';let title=primary?'Study appraisal':clean(p.title,300);check(title,'Scope reference required only for a separate appraisal');let existing=s.outcomes.find(x=>primary?x.id==='study-appraisal':x.title.toLowerCase()===title.toLowerCase());if(existing)return snapshot();let item={id:primary?'study-appraisal':uid(),title,design:'checklist',applicable:Q.map(q=>q[0]),rationale:'Reviewer determines question applicability from the study and OHAT guidance.',version:VERSION,configuredBy:u.name,configuredAt:now()};s.outcomes.push(item);audit(db,u,'appraisal configured',s.id+' '+item.id);}
