@@ -1,6 +1,6 @@
 # OHAT Review Workspace
 
-**Modified OHAT risk-of-bias assessment platform · Version 1.0.7**
+**Modified OHAT risk-of-bias assessment platform · Version 1.0.8**
 
 After reading the reviewer guide below, open the application using the link at the end of this page, select your name and start appraising a study. The application contains 101 actual study records (77 included candidates, 11 awaiting confirmation and 13 excluded candidates). Screening decisions remain provisional.
 
@@ -18,7 +18,7 @@ This application adapts the Office of Health Assessment and Translation (OHAT) r
 2. Open **Risk-of-bias assessment** and select an included study.
 3. Complete the 11-question checklist directly. No preliminary design or outcome form is required.
 4. Select a rating and record the evidence, page reference or reason supporting each judgement.
-5. Save a draft or submit and lock the completed independent assessment.
+5. At the bottom of the checklist, switch between **Mode 1 — Domains** and **Mode 2 — Profile** to see your live results. The same ratings feed both modes. Save a draft or submit and lock the completed independent assessment.
 6. Use **Add application comment** to suggest improvements or report technical or methodological issues.
 7. Use **Export my work** to save your own assessments and comments for private submission.
 
@@ -64,13 +64,13 @@ The codes are descriptive identifiers, not calibrated measurements of bias. NR a
 
 ### Mode 1 — Domain-based assessment
 
-Retains each question-level rating and shows the highest recorded applicable risk within each domain as a conservative, proposed summary.
+Displays every domain and its colour-coded question-level ratings, plus the highest recorded applicable risk as a conservative, proposed summary. One applicable question shows its individual descriptive code; multiple applicable questions show the codes and their descriptive sum. All N/A domains are labelled Not applicable; unrated questions are identified explicitly. No ambiguous dashes are used.
 
 For example, if Q1 is ++, Q2 is N/A and Q3 is −, the selection domain is provisionally classified as **probably high risk**. The two applicable descriptive codes may be displayed as 1 + 4 = 5; that sum is not an overall risk-of-bias score.
 
 ### Mode 2 — Quantitative profile
 
-Displays counts and percentages of the recorded applicable ratings. For example, if 8 questions apply and 4 are rated ++, 2 are +, 1 is NR and 1 is −−, the corresponding proportions are 50%, 25%, 12.5% and 12.5%. N/A is excluded from the denominator.
+Displays counts and percentages of the recorded applicable ratings, both overall and separately for each domain, with colour-coded question-level ratings. For example, if 8 questions apply and 4 are rated ++, 2 are +, 1 is NR and 1 is −−, the corresponding proportions are 50%, 25%, 12.5% and 12.5%. N/A and unrated questions are excluded from the denominator; domain percentages use only that domain’s applicable rated questions.
 
 These profiles describe the distribution of judgements, not the amount of bias. No overall numerical score determines inclusion or exclusion. The adapted domain-summary and coding conventions should be agreed upon before formal appraisal.
 
@@ -88,4 +88,4 @@ Reference: [National Toxicology Program — OHAT Handbook and resources](https:/
 
 Once you have read the assessment guidance above, select the link below to begin.
 
-[**OPEN THE APPRAISAL WORKSPACE**](https://biomatics-4.github.io/Risk-of-bias/index.html?v=107b)
+[**OPEN THE APPRAISAL WORKSPACE**](https://biomatics-4.github.io/Risk-of-bias/index.html?v=108)
