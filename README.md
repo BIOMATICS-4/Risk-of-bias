@@ -2,9 +2,7 @@
 
 **Modified OHAT risk-of-bias assessment platform · Version 1.0.7**
 
-[**OPEN THE APPRAISAL WORKSPACE — START HERE**](https://biomatics-4.github.io/Risk-of-bias/index.html?v=107b)
-
-Click the link above, select your name and start appraising a study. The application contains 101 actual study records (77 included candidates, 11 awaiting confirmation and 13 excluded candidates). Screening decisions remain provisional.
+After reading the reviewer guide below, open the application using the link at the end of this page, select your name and start appraising a study. The application contains 101 actual study records (77 included candidates, 11 awaiting confirmation and 13 excluded candidates). Screening decisions remain provisional.
 
 **Saving your work:** assessments and comments are stored in your current browser, not in a shared online database. Return using the same browser and name. Use **Export my work** to send your own records privately when required.
 
@@ -85,3 +83,9 @@ Only the two formal reviewers contribute to pre-consensus agreement and Cohen's 
 Use **Add application comment** in the workspace to report technical problems, unclear questions or suggested improvements. Keep feedback about the application separate from independent study ratings and supporting evidence.
 
 Reference: [National Toxicology Program — OHAT Handbook and resources](https://ntp.niehs.nih.gov/whatwestudy/assessments/noncancer/handbook).
+
+## Open the appraisal workspace
+
+Once you have read the assessment guidance above, select the link below to begin.
+
+[**OPEN THE APPRAISAL WORKSPACE**](https://biomatics-4.github.io/Risk-of-bias/index.html?v=107b)
