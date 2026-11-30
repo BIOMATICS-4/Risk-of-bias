@@ -2,9 +2,9 @@
 
 **Modified OHAT risk-of-bias assessment platform · Version 1.0.7**
 
-[**Open OHAT Review Workspace**](https://biomatics-4.github.io/Risk-of-bias/)
+[**OPEN THE APPRAISAL WORKSPACE — START HERE**](https://biomatics-4.github.io/Risk-of-bias/index.html?v=107b)
 
-Open the application directly in your browser. The study library contains 101 actual study records (77 included candidates, 11 awaiting confirmation and 13 excluded candidates). These screening labels are provisional and should be checked against the final study register. No installation or access code is needed.
+Click the link above, select your name and start appraising a study. The application contains 101 actual study records (77 included candidates, 11 awaiting confirmation and 13 excluded candidates). Screening decisions remain provisional.
 
 **Saving your work:** assessments and comments are stored in your current browser, not in a shared online database. Return using the same browser and name. Use **Export my work** to send your own records privately when required.
 
