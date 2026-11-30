@@ -1,22 +1,41 @@
-# Deployment — v1.0.6
+# Deployment guide — OHAT Review Workspace
 
-## Before deployment
-This repository was initialized while public. The live study list, reviewer data and access codes are intentionally not committed. Obtain the original private v1.0.6 source ZIP from the review owner. Extract **Seed.gs** (101 provisional study records) and use that file on the private server only. The tracked Seed.gs is empty; do not deploy with it unless testing an empty study library. Do not copy the original seeded Index.html into the cloud app: it embeds the study list in client HTML. Use the seed-free Index.html in this repository.
+## GitHub Pages (one-time activation)
 
-## One shared invitation link
-1. The owner creates a standalone Google Apps Script project at https://script.google.com.
-2. Create script files named Code, Core, Seed; paste Code.gs, Core.gs and the private Seed.gs respectively. Create an HTML file named Index and paste this repository's Index.html. Do not add ui.html to Apps Script.
-3. From the script editor run setup_ once and authorize access. Record the private spreadsheet URL and owner access code from the execution log. Never share the spreadsheet or owner access code with reviewers.
-4. Deploy > New deployment > Web app. Execute as the project owner and choose the narrowest access setting that permits the four participants. If organization policies prohibit this access, use an approved host.
-5. In the editor run registrationLink_ after deploying. Copy the logged URL (including its join parameter) to your private Teams chat. Never publish the registration link in GitHub or elsewhere. Anyone holding the join link can claim an available reviewer slot; verify names out of band. Each participant enters their name and receives their own return code.
-6. Sign in as administrator and use Manage team to designate the two primary appraisers. The other two remain advisory; both formal reviewers must submit before their ratings can be compared. Advisory records do not enter Cohen's kappa, official results, or formal consensus.
-7. Test in separate browser profiles with dummy assessments before using real data. Check mobile access, role assignment, reviewer isolation, shared saving, feedback, and export. Back up the private Sheet regularly. The owner can see backing data; an independent custodian is needed if blinding to the owner is required.
+1. Open [repository Pages settings](https://github.com/BIOMATICS-4/Risk-of-bias/settings/pages).
+2. Under Build and deployment, choose **Deploy from a branch**.
+3. Branch: **main**. Folder: **/docs**. Click **Save**.
+4. When Pages reports the site is live, open [the browser demo](https://biomatics-4.github.io/Risk-of-bias/).
 
-## Updating
-Back up the database; replace the changed script and HTML files and select Manage deployments > Edit > New version. Do not rerun setup_. Existing registrations and ratings remain in the existing database. Local HTML previews have browser-local storage and are not shared.
+The published HTML uses fictional records and local browser storage. No actual study register, access codes, comments or ratings belong in this public build. GitHub Pages is static; making the repository private does not automatically make the site private, and private-repository Pages requires a supported GitHub plan.
 
-## Scientific conventions
-This is a modified OHAT tool: direct Q1–Q11 checklist, applicable N/A with justification, optional separate scope where outcome-specific appraisal is necessary, conservative domain judgement and descriptive numerical summaries, no validated overall numerical risk score. The two formal appraisers only contribute to final risk-of-bias profiles and agreement. Confirm the adapted rules with the supervisor, and reconcile the provisional imported study list before formal appraisal.
+## Shared online deployment
 
-## Privacy and hosting
-GitHub stores source and version history. GitHub Pages is static and is not the live collaborative backend. Do not enable Pages expecting shared persistence or private access. No actual reviewer data, secrets or private research files belong in Git. Changing visibility later does not undo any prior public exposure. The Apps Script deployment requires the owner's authorization; no live deployment is implied by this commit.
+This separate owner-only setup is necessary for all four people to share one data store. Reviewers never have to download or install anything.
+
+### Install the shared backend
+
+1. Open [Google Apps Script](https://script.google.com/home/projects/create) and create a project named OHAT Review Workspace.
+2. Open [INSTALL.gs](INSTALL.gs) on GitHub, choose Raw or Copy raw file, copy its entire contents, and paste it into the default Code.gs in Apps Script. Save. No ZIP, additional HTML files, or separate script files are required when using this installer.
+3. In the editor, select and run `setup_` once. Approve only the expected Google authorization prompts. The execution log contains the owner-only Sheet URL and administrator code. Do not share them.
+
+### Import the real study register privately
+
+The installer deliberately starts with an empty study library. Use your existing private Google Sheet with at least a Title column. Supported optional headers: Study ID, DOI, Author, Status, Reason. Status must be explicitly included, excluded or pending; unknown/empty status becomes pending. Do not infer inclusion from formatting alone.
+
+In Apps Script Project Settings > Script properties, add `STUDY_SOURCE_ID` (the source spreadsheet ID) and `STUDY_SOURCE_TAB` (the exact tab name). Run `importStudySheet_` from the editor. It copies bibliographic identifiers and eligibility only, skipping existing matches by ID, DOI or title without overwriting existing records or assessments. Verify pending status in the admin Study Library. If the original register exists only in Excel, first open it privately in Google Sheets and set explicit Status values. Keep the original private. The earlier 101-record provisional seed is not in the public repository and has not been imported here.
+
+Alternative for maintainers: use separate Code.gs, Core.gs, Seed.gs and Index.html in Apps Script (instead of INSTALL.gs), with your private study seed supplied outside GitHub. Never use both installation methods in the same project.
+
+### Deploy and invite the team
+
+1. Select Deploy > New deployment > Web app. Execute as the owner. Choose the narrowest access setting that permits the four participants, such as Anyone with a Google account, where allowed by policy.
+2. After deployment, run `registrationLink_` in the editor to obtain the private registration URL. Send this single URL only to the intended team via Teams. Do not put it or the owner code on GitHub. Anyone holding the registration URL can claim a vacant reviewer place; verify identities out of band.
+3. Sign in as administrator using the owner access code, and designate the two formal appraisers under Manage team. The other two remain advisory.
+4. Test with dummy assessments on separate devices/browser profiles: registration, access-code return, independent drafts, submission locking, formal-only statistics, consensus, feedback, export and persistence. Reconcile the real study register and agree the protocol before starting formal appraisal.
+
+## Updates and maintenance
+
+Back up the private database before updating. Replace the script source with a new installer build and choose Deploy > Manage deployments > Edit > New version. Never rerun setup_ on an initialized database. Do not publish the underlying spreadsheet or credentials. The owner can see backing data; use an independent custodian if blinding to the owner is required.
+
+GitHub Pages settings and Apps Script deployment authorization must be completed by the owner. Committing files alone does not make the collaborative application live.

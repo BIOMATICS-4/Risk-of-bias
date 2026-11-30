@@ -1,0 +1,46 @@
+[
+  {
+    "id": "DEMO-01",
+    "title": "Demonstration paper A — experimental ligament healing model",
+    "author": "Fictional study",
+    "doi": "",
+    "model": "Animal model (example)",
+    "designText": "Experimental animal",
+    "status": "included",
+    "reason": "Synthetic demonstration only",
+    "source": "Demo"
+  },
+  {
+    "id": "DEMO-02",
+    "title": "Demonstration paper B — observational ligament injury susceptibility",
+    "author": "Fictional study",
+    "doi": "",
+    "model": "Human observational study (example)",
+    "designText": "Case-control",
+    "status": "included",
+    "reason": "Synthetic demonstration only",
+    "source": "Demo"
+  },
+  {
+    "id": "DEMO-03",
+    "title": "Demonstration paper C — cell culture signalling experiment",
+    "author": "Fictional study",
+    "doi": "",
+    "model": "Cell culture (example)",
+    "designText": "In vitro",
+    "status": "pending",
+    "reason": "Synthetic demonstration only",
+    "source": "Demo"
+  },
+  {
+    "id": "DEMO-04",
+    "title": "Demonstration paper D — unrelated study",
+    "author": "Fictional study",
+    "doi": "",
+    "model": "Example",
+    "designText": "",
+    "status": "excluded",
+    "reason": "Synthetic demonstration only",
+    "source": "Demo"
+  }
+]
