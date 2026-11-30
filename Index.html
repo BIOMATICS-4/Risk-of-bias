@@ -101,7 +101,7 @@ async function importRegisterFile(){
   if(file.size>5000000)throw Error('File is too large.');
   const raw=await file.text();let records;
   if(file.name.toLowerCase().endsWith('.json'))records=JSON.parse(raw);
-  else {const m=raw.match(/const SEED\\s*=\\s*(\\[[^\\n]*\\]);/);if(!m)throw Error('Study register not found in the original HTML.');records=JSON.parse(m[1]);}
+  else {const m=raw.match(/const SEED\s*=\s*(\[[^\n]*\]);/);if(!m)throw Error('Study register not found in the original HTML.');records=JSON.parse(m[1]);}
   if(!Array.isArray(records)||!records.length||records.length>2000)throw Error('Invalid study register.');
   const counts=Object.fromEntries(['included','pending','excluded','archived'].map(k=>[k,records.filter(r=>r.status===k).length]));
   $('registerInfo').textContent=records.length+' records: '+counts.included+' included, '+counts.pending+' pending, '+counts.excluded+' excluded, '+counts.archived+' archived. Existing records will not be overwritten.';
