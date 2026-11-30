@@ -4,7 +4,9 @@
 
 [**Open OHAT Review Workspace**](https://biomatics-4.github.io/Risk-of-bias/)
 
-The browser landing page is online. The shared assessment service is not yet active. For the formal review, the team will receive one private registration link. Reviewers will not need a GitHub account, a ZIP file or any installation.
+Open the application directly in your browser. The study library contains 101 actual study records (77 included candidates, 11 awaiting confirmation and 13 excluded candidates). These screening labels are provisional and should be checked against the final study register. No installation or access code is needed.
+
+**Saving your work:** assessments and comments are stored in your current browser, not in a shared online database. Return using the same browser and name. Use **Export my work** to send your own records privately when required.
 
 ## About the systematic review
 
@@ -14,14 +16,13 @@ This application adapts the Office of Health Assessment and Translation (OHAT) r
 
 ## How to use the workspace
 
-Once the shared team link is available:
-
-1. Open the link, enter your name and generate your personal access code. Retain the code securely to return to your own profile.
+1. Open the link and select your name (Benjamin, Njabulo, Garth or Nancy).
 2. Open **Risk-of-bias assessment** and select an included study.
 3. Complete the 11-question checklist directly. No preliminary design or outcome form is required.
 4. Select a rating and record the evidence, page reference or reason supporting each judgement.
 5. Save a draft or submit and lock the completed independent assessment.
 6. Use **Add application comment** to suggest improvements or report technical or methodological issues.
+7. Use **Export my work** to save your own assessments and comments for private submission.
 
 Select **N/A** when a question genuinely does not apply. Select **NR** when it applies but the information needed to judge it is missing. Explain your reasoning in either case. If risk differs between outcomes, an additional appraisal scope is available when required.
 
@@ -32,7 +33,7 @@ Select **N/A** when a question genuinely does not apply. Select **NR** when it a
 | Formal appraisers | 2 | Independent ratings, inter-reviewer agreement, consensus and final risk-of-bias results. |
 | Advisory reviewers | 2 | Independent advisory appraisals and methodological feedback; not included in formal agreement, consensus or final results. |
 
-The formal comparison view reveals the two formal appraisals only once both have submitted. Disagreements are then discussed and resolved through consensus. Advisory ratings are stored separately. The owner can access the underlying database, so application-level blinding does not blind the database owner.
+Benjamin and Njabulo are formal appraisers; Garth and Nancy are advisory reviewers. Independent assessments should be exchanged only after both formal reviewers have submitted. This browser version does not synchronize records across devices. Its local profiles do not enforce identity or reviewer blinding; use separate devices or browser profiles.
 
 ## OHAT assessment domains
 
@@ -77,10 +78,10 @@ These profiles describe the distribution of judgements, not the amount of bias. 
 
 ## Agreement and consensus
 
-Only the two formal reviewers contribute to pre-consensus agreement and Cohen's kappa. The current implementation excludes pairs containing N/A and distinguishes NR and − in its categorical agreement calculation. Agree on these conventions before analysis. Consensus records retain the agreed rating and rationale for each question.
+Only the two formal reviewers contribute to pre-consensus agreement and Cohen's kappa. In the local version, comparison requires both formal records in the same browser database; records from separate devices do not appear automatically. The calculation excludes pairs containing N/A and distinguishes NR and −. Agree on these conventions before analysis.
 
 ## Application feedback
 
-Use **Add application comment** in the shared workspace to report technical problems, unclear questions or suggested improvements. Keep feedback about the application separate from independent study ratings and supporting evidence.
+Use **Add application comment** in the workspace to report technical problems, unclear questions or suggested improvements. Keep feedback about the application separate from independent study ratings and supporting evidence.
 
 Reference: [National Toxicology Program — OHAT Handbook and resources](https://ntp.niehs.nih.gov/whatwestudy/assessments/noncancer/handbook).
