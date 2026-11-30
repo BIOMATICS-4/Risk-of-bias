@@ -1,0 +1,9 @@
+# Private deployment files and credentials
+studies.json
+Seed.private.gs
+*.backup.json
+*.secret.json
+.clasprc.json
+.clasp.json
+.env
+.env.*

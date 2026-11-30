@@ -1,7 +1,7 @@
 # OHAT Review Workspace
 
-Version 1.0.6 — collaborative risk-of-bias appraisal tool.
+Version 1.0.6 — collaborative risk-of-bias appraisal tool. Four reviewer places; two formal appraisers and two advisory reviewers. Direct checklist, independent assessments, consensus, two scoring modes, application comments and audit history.
 
-This repository contains application source, not reviewer records or the unpublished study list. The shared version uses an owner-controlled Google Apps Script web app and private Google Sheets backend. See DEPLOYMENT.md for deployment instructions.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the owner-controlled Google Apps Script + private Google Sheets deployment and shared invitation link. GitHub hosts source, not live reviewer records. The private 101-study seed is deliberately omitted while this repository is public.
 
-Do not publish the study seed, invitation codes, reviewer tokens, assessments, or feedback in a public GitHub repository. The full research seed is supplied privately in the original source package.
+Source: `ui.html` (editable template), `Core.gs` (assessment rules), `Code.gs` (private Sheet backend), `Seed.gs` (empty placeholder), `Index.html` (seed-free deployable HTML). Run `python3 build.py` to rebuild the HTML.
