@@ -1,10 +1,10 @@
 # OHAT Review Workspace
 
-**Modified OHAT risk-of-bias assessment platform · Version 1.0.8**
+**Modified OHAT risk-of-bias assessment platform · Version 1.0.9**
 
 After reading the reviewer guide below, open the application using the link at the end of this page, select your name and start appraising a study. The application contains 101 actual study records (77 included candidates, 11 awaiting confirmation and 13 excluded candidates). Screening decisions remain provisional.
 
-**Saving your work:** assessments and comments are stored in your current browser, not in a shared online database. Return using the same browser and name. Use **Export my work** to send your own records privately when required.
+**Saving your work:** assessments and comments are stored in the current browser, not a shared online database. Use the CSV export to download records for Excel or R.
 
 ## About the systematic review
 
@@ -18,9 +18,9 @@ This application adapts the Office of Health Assessment and Translation (OHAT) r
 2. Open **Risk-of-bias assessment** and select an included study.
 3. Complete the 11-question checklist directly. No preliminary design or outcome form is required.
 4. Select a rating and record the evidence, page reference or reason supporting each judgement.
-5. At the bottom of the checklist, switch between **Mode 1 — Domains** and **Mode 2 — Profile** to see your live results. The same ratings feed both modes. Save a draft or submit and lock the completed independent assessment.
+5. Review the domain-specific rating counts. Save a draft or submit and lock the completed independent assessment.
 6. Use **Add application comment** to suggest improvements or report technical or methodological issues.
-7. Use **Export my work** to save your own assessments and comments for private submission.
+7. Use **Export my work** to download your assessments. Formal appraisers can also export a comparison CSV with Benjamin's and Njabulo's decisions in separate columns.
 
 Select **N/A** when a question genuinely does not apply. Select **NR** when it applies but the information needed to judge it is missing. Explain your reasoning in either case. If risk differs between outcomes, an additional appraisal scope is available when required.
 
@@ -62,25 +62,17 @@ Benjamin and Njabulo are formal appraisers; Garth and Nancy are advisory reviewe
 
 The codes are descriptive identifiers, not calibrated measurements of bias. NR and − represent the same OHAT risk category despite their different descriptive codes.
 
-### Mode 1 — Domain-based assessment
+### Domain-specific results
 
-Displays every domain and its colour-coded question-level ratings, plus the highest recorded applicable risk as a conservative, proposed summary. One applicable question shows its individual descriptive code; multiple applicable questions show the codes and their descriptive sum. All N/A domains are labelled Not applicable; unrated questions are identified explicitly. No ambiguous dashes are used.
-
-For example, if Q1 is ++, Q2 is N/A and Q3 is −, the selection domain is provisionally classified as **probably high risk**. The two applicable descriptive codes may be displayed as 1 + 4 = 5; that sum is not an overall risk-of-bias score.
-
-### Mode 2 — Quantitative profile
-
-Displays counts and percentages of the recorded applicable ratings, both overall and separately for each domain, with colour-coded question-level ratings. For example, if 8 questions apply and 4 are rated ++, 2 are +, 1 is NR and 1 is −−, the corresponding proportions are 50%, 25%, 12.5% and 12.5%. N/A and unrated questions are excluded from the denominator; domain percentages use only that domain’s applicable rated questions.
-
-These profiles describe the distribution of judgements, not the amount of bias. No overall numerical score determines inclusion or exclusion. The adapted domain-summary and coding conventions should be agreed upon before formal appraisal.
+Results show rating counts separately for each domain. No overall percentage or overall risk score is calculated. Benjamin's and Njabulo's independent judgements remain separate from the consensus record.
 
 ## Agreement and consensus
 
-Only the two formal reviewers contribute to pre-consensus agreement and Cohen's kappa. In the local version, comparison requires both formal records in the same browser database; records from separate devices do not appear automatically. The calculation excludes pairs containing N/A and distinguishes NR and −. Agree on these conventions before analysis.
+Only the two formal reviewers contribute to pre-consensus agreement and Cohen's kappa. The comparison export includes both formal records only when both assessments are available in the same browser database. Records from separate devices do not sync automatically. The calculation excludes pairs containing N/A and distinguishes NR and −. Agree on these conventions before analysis.
 
 ## Application feedback
 
-Use **Add application comment** in the workspace to report technical problems, unclear questions or suggested improvements. Keep feedback about the application separate from independent study ratings and supporting evidence.
+Use **Add application comment** to report technical problems or suggest improvements. Open **Application comments** to review submissions saved in the same browser.
 
 Reference: [National Toxicology Program — OHAT Handbook and resources](https://ntp.niehs.nih.gov/whatwestudy/assessments/noncancer/handbook).
 
