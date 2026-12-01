@@ -182,7 +182,7 @@ function results(){
  const domains=[...new Set(Q.map(q=>q[1]))];
  return '<div class="card"><h2>Results</h2><p>'+rows.length+' consensus appraisals.</p><div class="scroll"><table><tr><th>Study</th><th>Domain</th><th>Rating counts</th></tr>'+
  rows.flatMap(c=>{const s=state.studies.find(x=>x.id===c.studyId);return domains.map(d=>{const qs=Q.filter(q=>q[1]===d);const counts=RATINGS.filter(v=>v!=='N/A').map(v=>v+' '+qs.filter(q=>c.ratings[q[0]]?.rating===v).length).join(' · ');return '<tr><td>'+esc(c.studyId)+' · '+esc(s?.title)+'</td><td>'+esc(d)+'</td><td>'+esc(counts)+'</td></tr>';});}).join('')+'</table></div>'+
- '<p class="row">'+btn('Export reviewer comparison CSV','exportReviewerMatrixCsv()','primary')+' '+btn('Export consensus CSV','exportCsv()')+'</p><small>Counts are shown by domain. The comparison CSV keeps Benjamin and Njabulo ratings separate.</small></div>';
+ '<p class="row">'+((isAdmin()||state.user.track==='formal')?btn('Export reviewer comparison CSV','exportReviewerMatrixCsv()','primary'):'')+' '+btn('Export consensus CSV','exportCsv()')+'</p><small>Counts are shown by domain. The comparison CSV keeps Benjamin and Njabulo ratings separate.</small></div>';
 }
 function myExportPage(){
  return '<div class="card"><h2>Export my work</h2><p>Download assessment records for Excel or R.</p><p>'+btn('Export my assessments (CSV)','exportMyCsv()','primary')+' '+btn('Export my work (JSON)','exportMyWork()')+((isAdmin()||state.user.track==='formal')?' '+btn('Export Benjamin + Njabulo comparison CSV','exportReviewerMatrixCsv()'):'')+'</p><small>Independent ratings stay separate from consensus. The comparison export includes only records available in this browser.</small></div>';
